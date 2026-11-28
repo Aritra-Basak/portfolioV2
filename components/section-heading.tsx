@@ -6,5 +6,5 @@ type SectionHeadingProps = {
 };
 
 export default function SectionHeading({ children }: SectionHeadingProps) {
-    return <h2 className="mb-9 text-center unbounded">{children}</h2>;
+    return <h2 className="mb-4 text-center unbounded">{children}</h2>;
 }
