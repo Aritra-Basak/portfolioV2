@@ -30,7 +30,7 @@ export default function Intro() {
     id="home"
     className="mb-28 max-w-[64rem] text-center sm:mb-0 scroll-mt-[100rem]"
 >
-        <div className="flex items-center justify-center">
+        <div className="flex flex-col items-center justify-center">
             <div className='relative'>
                 <motion.div
                             initial={{ opacity: 0, scale: 0 }}
@@ -51,8 +51,10 @@ export default function Intro() {
                             />
                 </motion.div>
            
+                {/* Green "available" status dot on the photo */}
                 <motion.span
-                        className="absolute bottom-0 right-0 text-4xl"
+                        aria-hidden
+                        className="absolute bottom-1.5 right-1.5 flex h-5 w-5"
                         initial={{ opacity: 0, scale: 0 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{
@@ -62,9 +64,20 @@ export default function Intro() {
                             duration: 0.7,
                         }}
                     >
-                        👋
+                        {/* Soft blink: the dot dims and glows in a slow loop. The ring
+                            matches the page background so it looks cut into the photo frame. */}
+                        <span className="relative inline-flex h-5 w-5 rounded-full border-[3px] border-white bg-emerald-500 animate-status-blink shadow-[0_0_6px_rgba(16,185,129,0.45)] motion-reduce:animate-none dark:border-[#050505] dark:bg-emerald-400 dark:shadow-[0_0_10px_rgba(52,211,153,0.6)]" />
                 </motion.span>
             </div>
+
+            <motion.p
+                className="mt-3 text-sm font-medium text-gray-500 dark:text-gray-400"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+            >
+                Open to opportunities
+            </motion.p>
         </div>
         <motion.p
                 className="mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"

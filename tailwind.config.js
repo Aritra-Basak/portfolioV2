@@ -23,9 +23,15 @@ module.exports = {
           "0%, 49%": { opacity: "1" },
           "50%, 100%": { opacity: "0" },
         },
+        // Slow, gentle blink for the "open to opportunities" status dot.
+        "status-blink": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.35" },
+        },
       },
       animation: {
         caret: "caret 1s step-end infinite",
+        "status-blink": "status-blink 2s ease-in-out infinite",
       },
     },
   },

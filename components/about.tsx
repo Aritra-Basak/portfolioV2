@@ -20,7 +20,7 @@ export default function About() {
             id="about"
         >
             <SectionHeading>
-                Aritra&apos;s Syntax: Beyond the Screen 💭
+                Aritra&apos;s Syntax: Beyond the Screen
             </SectionHeading>
 
             <p>

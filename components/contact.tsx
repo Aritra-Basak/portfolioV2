@@ -29,7 +29,7 @@ export default function Contact() {
                 once: true,
             }}
         >
-            <SectionHeading>Contact Me 📞</SectionHeading>
+            <SectionHeading>Contact Me</SectionHeading>
 
             <p className="text-gray-700 -mt-2 dark:text-white/80">
                 Please contact me directly at{" "}
