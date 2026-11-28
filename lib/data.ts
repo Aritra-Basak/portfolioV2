@@ -127,6 +127,7 @@ export const skillsData = [
     "RESTful API",
     "GraphQL",
     "AWS",
+    "Microsoft Azure",
     "Python",
     "RAG Pipeline",
     "LangGraph",

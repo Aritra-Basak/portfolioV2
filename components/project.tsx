@@ -1,9 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import React, { useRef } from "react";
 import { projectsData } from "@/lib/data";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+    motion,
+    useMotionTemplate,
+    useMotionValue,
+    useReducedMotion,
+    useScroll,
+    useSpring,
+    useTransform,
+} from "framer-motion";
 import Link from "next/link";
 
 //Here we are classifying the data-type of ProjectsProps as the type of projectsData of any number from data.tsx 
@@ -27,6 +35,28 @@ export default function Project({
     const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
     const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
+    // 3D tilt + glare that follow the mouse (mouse pointers only, not touch).
+    const reduceMotion = useReducedMotion();
+    const pointerX = useMotionValue(0.5); // 0..1 across the card
+    const pointerY = useMotionValue(0.5);
+    const springConfig = { stiffness: 200, damping: 20 };
+    const rotateX = useSpring(useTransform(pointerY, [0, 1], [6, -6]), springConfig);
+    const rotateY = useSpring(useTransform(pointerX, [0, 1], [-6, 6]), springConfig);
+    const glareX = useTransform(pointerX, (v) => `${v * 100}%`);
+    const glareY = useTransform(pointerY, (v) => `${v * 100}%`);
+    const glare = useMotionTemplate`radial-gradient(28rem circle at ${glareX} ${glareY}, rgba(255,255,255,0.22), transparent 45%)`;
+
+    const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (e.pointerType !== "mouse" || reduceMotion) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        pointerX.set((e.clientX - rect.left) / rect.width);
+        pointerY.set((e.clientY - rect.top) / rect.height);
+    };
+    const resetTilt = () => {
+        pointerX.set(0.5);
+        pointerY.set(0.5);
+    };
+
     return (
         <motion.div
             ref={ref}
@@ -36,7 +66,12 @@ export default function Project({
             }}
             className="group mb-3 sm:mb-8 last:mb-0"
         >
-           <Link href={link}>
+           <Link href={link} className="block">
+              <motion.div
+                onPointerMove={handlePointerMove}
+                onPointerLeave={resetTilt}
+                style={{ rotateX, rotateY, transformPerspective: 1000 }}
+              >
                 <section className="bg-gray-100 max-w-[44rem] border border-black/5 rounded-lg m-b-8 overflow-hidden sm:pr-8 relative sm:h-[25rem] hover:bg-gray-200 transition sm:group-even:pl-8 dark:text-white dark:bg-white/10 dark:hover:bg-white/20">
                     <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
                         <h3 className="text-2xl font-semibold">{title}</h3>
@@ -72,7 +107,14 @@ export default function Project({
 
         group-even:right-[initial] group-even:-left-40"
                     />
+                    {/* Light glare that follows the cursor */}
+                    <motion.div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        style={{ background: glare }}
+                    />
                 </section>
+              </motion.div>
             </Link>
         </motion.div>
     );

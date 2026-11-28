@@ -31,7 +31,7 @@ export default function Contact() {
         >
             <SectionHeading>Contact Me 📞</SectionHeading>
 
-            <p className="text-gray-700 -mt-6 dark:text-white/80">
+            <p className="text-gray-700 -mt-2 dark:text-white/80">
                 Please contact me directly at{" "}
                 <a className="underline" href="mailto:basakaritra10@gmail.com">
                     basakaritra10@gmail.com

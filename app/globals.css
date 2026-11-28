@@ -25,3 +25,18 @@ body {
   font-size: 1.95rem;
   line-height: 2.25rem;
 }
+
+/* Circular reveal when switching theme (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Turn off colour transitions while the reveal runs so the new theme
+   is captured instantly instead of mid-fade. */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}

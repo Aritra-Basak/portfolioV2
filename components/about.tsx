@@ -6,6 +6,7 @@ import React from "react";
 import SectionHeading from "./section-heading"
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
+import CountUp from "./count-up";
 
 export default function About() {
     const { ref } = useSectionInView("About");
@@ -25,10 +26,10 @@ export default function About() {
             <p>
                 Meet Aritra, a skilled{" "}
                 <span className="font-medium">
-                professional with three years of experience at Ernst & Young (EY),
+                professional with <CountUp to={3} /> years of experience at Ernst & Young (EY),
                 </span>{" "}
                 one of the Big Four firms. Aritra holds a Bachelor&apos;s degree in Electronics and Communication Engineering with an impressive score of{" "}
-                <span className="italic">9.07 CGPA</span>. As a
+                <span className="italic"><CountUp to={9.07} decimals={2} duration={2} /> CGPA</span>. As a
                 seasoned <span className="italic">full-stack developer</span>
                 <br />
                 he specializes in{" "}backend developement particularly with

@@ -11,6 +11,15 @@ import { HiDownload } from "react-icons/hi";
 import { FaGithubSquare } from "react-icons/fa";
 import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from '@/context/active-section-context';
+import Typewriter from './typewriter';
+
+const roles = [
+    "Full-Stack Developer",
+    "Spring Boot Engineer",
+    "Gen AI & Agentic AI Builder",
+    "React Developer",
+    "AWS Cloud Enthusiast",
+] as const;
 
 export default function Intro() {
     const { ref } = useSectionInView("Home");
@@ -66,13 +75,23 @@ export default function Intro() {
                 <span className="font-bold">full-stack developer </span> with{" "}
                 <span className="font-bold">
                     <span className="italic">
-                        3 years of experience
+                        3 years and above experience
                     </span>
                 </span>
                 {" "}in blending the art of design with programming skills to deliver an immersive and engaging user experience through efficient{" "}
                 <span className="italic">website development</span>, embracing new
                 technologies while tackling exciting{" "}
                 <span className="italic">development challenges</span>.
+            </motion.p>
+
+            <motion.p
+                className="-mt-4 mb-10 h-8 px-4 text-xl font-semibold sm:text-2xl"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.05 }}
+            >
+                <span className="text-gray-500 dark:text-white/60">I&apos;m a </span>
+                <Typewriter words={roles} />
             </motion.p>
 
             <motion.div
