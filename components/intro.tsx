@@ -47,7 +47,7 @@ export default function Intro() {
                                 height="218"
                                 quality="100"
                                 priority={true}
-                                className="h-28 w-28 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
+                                className="h-28 w-28 rounded-full object-cover border-[0.35rem] border-white shadow-xl dark:border-gray-800"
                             />
                 </motion.div>
            
@@ -90,7 +90,7 @@ export default function Intro() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 }}
             >
-                <span className="text-gray-500 dark:text-white/60">I&apos;m a </span>
+                <span className="text-gray-500 dark:text-white/60 dark:hover:text-white">I&apos;m a </span>
                 <Typewriter words={roles} />
             </motion.p>
 
@@ -105,7 +105,7 @@ export default function Intro() {
                 {/* The group classname gives the child component the similar property from the parent component */}
                 <Link
                     href="#contact"
-                    className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-950 active:scale-105 transition"
+                    className="group bg-gray-900 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-950 active:scale-105 transition dark:bg-gray-100 dark:text-gray-950 dark:hover:bg-white"
                     onClick={() => {
                         setActiveSection("Contact");
                         setTimeOfLastClick(Date.now());
@@ -124,7 +124,7 @@ export default function Intro() {
                 </a>
 
                 <a
-                    className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
+                    className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60 dark:hover:text-white"
                     href="https://www.linkedin.com/in/aritra-basak-java-web-dev/"
                     target="_blank"
                 >
@@ -132,7 +132,7 @@ export default function Intro() {
                 </a>
 
                 <a
-                    className="bg-white p-4 text-gray-700  hover:text-gray-950  flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
+                    className="bg-white p-4 text-gray-700  hover:text-gray-950  flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60 dark:hover:text-white"
                     href="https://github.com/Aritra-Basak"
                     target="_blank"
                 >

@@ -40,7 +40,7 @@ export default function Contact() {
             </p>
 
             <form
-                className="mt-10 flex flex-col dark:text-black"
+                className="mt-10 flex flex-col"
                 action={async (formData) => {
                     const { data, error } = await sendEmail(formData);
 
@@ -53,7 +53,7 @@ export default function Contact() {
                 }}
             >
                 <input
-                    className="h-14 px-4 rounded-lg borderBlack dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
+                    className="h-14 px-4 rounded-lg borderBlack bg-white dark:bg-white/5 dark:focus:bg-white/10 dark:placeholder:text-white/40 transition-all dark:outline-none"
                     name="senderEmail"
                     type="email"
                     required
@@ -61,7 +61,7 @@ export default function Contact() {
                     placeholder="Your email"
                 />
                 <textarea
-                    className="h-52 my-3 rounded-lg borderBlack p-4 dark:bg-white dark:bg-opacity-80 dark:focus:bg-opacity-100 transition-all dark:outline-none"
+                    className="h-52 my-3 rounded-lg borderBlack p-4 bg-white dark:bg-white/5 dark:focus:bg-white/10 dark:placeholder:text-white/40 transition-all dark:outline-none"
                     name="message"
                     placeholder="Your message"
                     required

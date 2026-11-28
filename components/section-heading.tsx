@@ -52,7 +52,7 @@ export default function SectionHeading({ children }: SectionHeadingProps) {
             </span>
             <motion.span
                 aria-hidden
-                className="mx-auto mt-3 block h-1 w-24 origin-center rounded-full bg-gradient-to-r from-pink-400 via-purple-500 to-indigo-500"
+                className="mx-auto mt-3 block h-1 w-24 origin-center rounded-full bg-gradient-to-r from-gray-300 via-gray-500 to-gray-900 dark:from-gray-700 dark:via-gray-400 dark:to-gray-100"
                 variants={{
                     hidden: { scaleX: 0, opacity: 0 },
                     visible: {

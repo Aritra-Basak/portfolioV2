@@ -56,12 +56,12 @@ export default function Typewriter({
 
   return (
     <span aria-live="polite">
-      <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent dark:from-pink-300 dark:via-purple-300 dark:to-indigo-300">
+      <span className="bg-gradient-to-r from-gray-950 via-gray-700 to-gray-400 bg-clip-text text-transparent dark:from-white dark:via-gray-300 dark:to-gray-500">
         {text}
       </span>
       <span
         aria-hidden
-        className="ml-0.5 inline-block w-[2px] h-[1.1em] translate-y-[0.15em] bg-purple-500 animate-caret"
+        className="ml-0.5 inline-block w-[2px] h-[1.1em] translate-y-[0.15em] bg-gray-950 dark:bg-gray-50 animate-caret"
       />
     </span>
   );

@@ -74,7 +74,7 @@ export default function Experience() {
                     {/* Gradient fill that grows with scroll */}
                     <motion.div
                         aria-hidden
-                        className="pointer-events-none absolute w-1 -ml-0.5 origin-top rounded-full bg-gradient-to-b from-pink-400 via-purple-500 to-indigo-500"
+                        className="pointer-events-none absolute w-1 -ml-0.5 origin-top rounded-full bg-gradient-to-b from-gray-300 via-gray-500 to-gray-900 dark:from-gray-700 dark:via-gray-400 dark:to-gray-100"
                         style={{ left: line.left, top: line.top, height: line.height, scaleY: lineProgress }}
                     />
                 </>
@@ -87,17 +87,20 @@ export default function Experience() {
                              contentStyle={{
                                 background:
                                     theme === "light"
-                                        ? "#f3f4f6"
+                                        ? "#f5f5f5"
                                         : "rgba(255, 255, 255, 0.05)",
                                 boxShadow: "none",
-                                border: "1px solid rgba(0, 0, 0, 0.05)",
+                                border:
+                                    theme === "light"
+                                        ? "1px solid rgba(0, 0, 0, 0.06)"
+                                        : "1px solid rgba(255, 255, 255, 0.08)",
                                 textAlign: "left",
                                 padding: "1.3rem 2rem",
                             }}
                             contentArrowStyle={{
                                 borderRight:
                                     theme === "light"
-                                        ? "0.4rem solid #9ca3af"
+                                        ? "0.4rem solid #a3a3a3"
                                         : "0.4rem solid rgba(255, 255, 255, 0.5)",
                             }}
                             date={item.date}
@@ -106,7 +109,7 @@ export default function Experience() {
                                 background:
                                     theme === "light"
                                         ? "white"
-                                        : "rgba(255, 255, 255, 0.15)",
+                                        : "#171717",
                                 fontSize: "1.5rem",
                             }}
                         >

@@ -6,12 +6,21 @@ html {
   --line-color: #e5e7eb;
 }
 
+html {
+  color-scheme: light;
+}
+
 html.dark {
   --line-color: rgba(255, 255, 255, 0.2);
+  color-scheme: dark;
 }
 
 .borderBlack {
-  @apply border border-black/10;
+  @apply border border-black/10 dark:border-white/10;
+}
+
+::selection {
+  background: #8884;
 }
 
 body {

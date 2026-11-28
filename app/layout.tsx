@@ -8,7 +8,7 @@ import Footer from '@/components/footer';
 import ThemeContextProvider from '@/context/theme-context';
 import ThemeSwitch from '@/components/theme-switch';
 import ScrollProgress from '@/components/scroll-progress';
-import BackgroundBlobs from '@/components/background-blobs';
+import BackgroundRoots from '@/components/background-roots';
 import MotionProvider from '@/components/motion-provider';
 
 const inter = Inter({ subsets: ['latin'] })
@@ -48,11 +48,11 @@ export default function RootLayout({
         <link rel="icon" href="/icon.png" sizes="any" />
     </head>
     <body
-        className={`${poppins.variable} ${unbounded.variable}   bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90 `}
+        className={`${poppins.variable} ${unbounded.variable}   bg-white text-gray-950 relative pt-28 sm:pt-36 dark:bg-[#050505] dark:text-gray-200 `}
     >
         <ThemeContextProvider>
           <MotionProvider>
-            <BackgroundBlobs />
+            <BackgroundRoots />
             <ActiveSectionContextProvider>
                 <ScrollProgress />
                 <Header />
